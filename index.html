@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Making the house pop</title>
+<meta name="description" content="Design ideas and a fix list for the house.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Zilla+Slab:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16120f);--ink:light-dark(#1b1715,#f3eee9);--soft:light-dark(#5f5650,#b9aea5);--line:light-dark(#d9d2cc,#42382f);--tint:light-dark(#f1ece7,#231c17);--wal:#4b3227;--brass:light-dark(#8a6512,#dcb765)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:"Zilla Slab",Rockwell,Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:22px;line-height:1.2}
+p{margin:0;max-width:66ch}a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}.in{max-width:1240px;margin:auto;display:grid;gap:clamp(22px,3vw,36px)}
+.wal{background:var(--wal);color:#fbf5ef}.tint{background:var(--tint)}
+.head{display:grid;gap:12px}
+.two{display:grid;gap:clamp(20px,3vw,44px);grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.hero .txt{display:grid;gap:18px}
+.cmp{position:relative;overflow:hidden;aspect-ratio:1/1;border:8px solid #16130f;background:#222}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%}
+.cmp .top{clip-path:inset(0 0 0 var(--x,50%))}
+.cmp i{position:absolute;top:0;bottom:0;left:var(--x,50%);width:4px;margin-left:-2px;background:#fff}
+.cmp i::after{content:"";position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:#fff;box-shadow:0 1px 6px #0007}
+.cmp span{position:absolute;bottom:12px;background:#16130f;color:#fff;font-size:14px;font-weight:600;padding:4px 10px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.cmp:has(input:focus-visible){outline:3px solid var(--brass);outline-offset:3px}
+.cap{font-size:14px;color:var(--soft);max-width:60ch}.wal .cap{color:#dccbbd}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw - 12px,4px)}
+nav a{flex:none;padding:12px;min-height:44px;font-size:15px;font-weight:600;text-decoration:none}nav a:hover{text-decoration:underline}
+.up{display:grid;gap:clamp(24px,3vw,40px) clamp(20px,3vw,36px);grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.up article{display:grid;gap:10px;align-content:start}
+.ph{margin:0;display:grid;gap:8px}.ph img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.cost{white-space:nowrap;font-size:14px;font-weight:600;color:var(--soft);display:flex;gap:8px;align-items:center}
+.cost b{display:flex;gap:3px}.cost b i{width:16px;height:8px;background:var(--line)}.cost b i.on{background:var(--brass)}
+.rows{display:grid;border-top:1px solid var(--line)}
+.rows>div{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,20fr) 160px;gap:6px 24px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.wal .rows,.wal .rows>div{border-color:#7a5a4a}.wal .cost{color:#e9dccf}.wal .cost b i{background:#7a5a4a}.wal .cost b i.on{background:#e8c477}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:600 15px Figtree,system-ui,sans-serif;min-height:44px;padding:8px 14px;border:1.5px solid currentColor;background:none;color:inherit;cursor:pointer;border-radius:3px}
+button[aria-pressed=true]{background:#fbf5ef;color:#2a1b14;border-color:#fbf5ef}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}.wal :focus-visible{outline-color:#e8c477}
+#paints{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-color:#e8c477 #7a5a4a}
+#paints section{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.95fr);gap:16px;align-content:start}
+#paints figure{margin:0}#paints figure img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.sw{display:grid;gap:14px;align-content:start}
+.chip{display:grid;min-height:104px;align-content:end;padding:12px 14px;font-size:15px;line-height:1.3}.chip b{font-size:17px}
+.lk{display:grid;gap:18px 20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.lk article{display:grid;gap:8px;align-content:start;background:var(--bg);padding:0 0 18px}.lk article>*:not(img){margin-inline:16px}
+.lk img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#fff}.lk .maeve{object-position:50% 0}.lk .disc{object-fit:contain}.lk p{font-size:16px}
+.tag{font-size:14px;font-weight:600;color:var(--soft)}
+.fix{display:grid;gap:clamp(36px,5vw,56px)}
+.fix>div{display:grid;gap:18px clamp(20px,3vw,44px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pics .ph:only-child{grid-column:1/-1;max-width:420px}
+.fix ul{list-style:none;margin:14px 0 0;padding:0}.fix li{border-top:1px solid var(--line)}
+.fix label{display:flex;gap:12px;padding:12px 0;min-height:44px;cursor:pointer}.fix input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--wal)}
+.fix input:checked+span{color:var(--soft);text-decoration:line-through}
+.note{margin-top:14px}
+@media(max-width:820px){.hero,.fix>div{grid-template-columns:minmax(0,1fr)}#paints section{grid-template-columns:1fr 1fr}.sw{grid-column:1/-1;grid-template-columns:1fr 1fr}.sw>.d{grid-column:1/-1}.rows>div{grid-template-columns:minmax(0,1fr) auto}.rows p{grid-column:1/-1;grid-row:2}}
+@media(max-width:480px){.chip{min-height:92px;padding:10px}.up{grid-template-columns:1fr 1fr;gap:26px 14px}.up p{font-size:15px;line-height:1.45}.up h3{font-size:19px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style></head><body>
+<header class="band"><div class="in two hero">
+<div class="txt"><h1>Pick one style, and this house will pop</h1>
+<p>The house has good bones, but two styles are competing. The stone chimney, the light fixtures and the wood floors say “cabin in the woods,” which suits the location really well. Then someone tried to modernize it with stark white walls and black trim, and that doesn’t fit the rest.</p>
+<p><b>Lean modern:</b> keep the white and black, and update the lights and hardware to match. It probably costs less, and you can do it in stages.</p>
+<p><b>Lean cabin:</b> repaint in warmer colors and bring back wood trim. It probably costs more, but it fits the location better.</p></div>
+<div><div class="cmp" id="cmp"><img src="img/stair-now.jpg" alt="Stair wall and dining area today, with white walls and black trim"><img class="top" src="img/stair-classic.jpg" alt="The same view recolored with warm tan walls and stained wood trim"><i></i><span style="left:12px">Today</span><span style="right:12px">Cabin colors</span><input id="split" type="range" min="4" max="96" value="50" aria-label="Slide between today and cabin colors"></div>
+<p class="cap" style="margin-top:10px">Drag to compare. The cabin side is the same photo, recolored on a computer.</p></div>
+</div></header>
+<nav aria-label="Sections"><a href="#modern">Modern</a><a href="#lights">Bedroom lights</a><a href="#cabin">Cabin</a><a href="#paint">Paint colors</a><a href="#both">Either way</a><a href="#fixes">Fix list</a><a href="#decide">Deciding</a></nav>
+
+<section class="band" id="modern"><div class="in">
+<div class="head"><h2>Option 1: Lean modern</h2><p>The walls and trim are already done, so this is about getting everything else to match them. I’d start with the lights, then work through the rest as budget allows.</p><p class="cap">Cost ratings compare the items with each other, based on typical US pricing. If you’re interested, I can get you some ballpark numbers pretty easily.</p></div>
+<div class="up" id="mod"></div>
+<div class="two"><p><b>The theater is the big “pop” piece.</b> The room already feels like one, and it would go well with the downstairs living area and the bar next to it. Built-in seating, soundproofing or new wiring would push it to high cost.</p><p>Before you commit, ask a real estate agent whether the house is better listed with the extra bedroom or with a theater. If the room legally counts as a bedroom, keeping the changes easy to reverse lets a buyer use it either way.</p></div>
+</div></section>
+
+<section class="band tint" id="lights"><div class="in">
+<div class="head"><h2>Modern lights for the bedrooms</h2><p>Each bedroom has a different dated ceiling light. Using one style in both main floor bedrooms, with something related in the master, would tie them together. Personally, I’d want a fan in every bedroom.</p></div>
+<div class="up" id="nowl"></div>
+<div class="head"><h3>Ideas to replace them</h3><p class="cap">Product photos are from the Kichler, Visual Comfort, and Drew &amp; Jonathan websites. Prices were listed online on December 19, 2026, and don’t include installation. Check the ceiling height and the wiring box before buying, since a fan needs a box rated to hold one.</p></div>
+<div class="lk" id="lk"></div>
+</div></section>
+
+<section class="band" id="cabin"><div class="in">
+<div class="head"><h2>Option 2: Lean cabin</h2><p>For this one I’d repaint the whole interior. The stone, floors and lights already work, so the paper-white walls and jet-black trim are the main things to change.</p></div>
+<div class="rows" id="cab"></div>
+<div class="head"><h3>Stained wood trim would be my first choice</h3><p>It ties the walls to the floors. A few things to know before starting:</p></div>
+<div class="two">
+<p><b>Test a hidden spot first.</b> Strip a small patch to see whether there’s real wood underneath and whether it’s nice enough to stain.</p>
+<p><b>Check the age of the house.</b> If it was built before 1978, the old paint could contain lead, so <a href="https://www.epa.gov/lead/protect-your-family-sources-lead">have it tested before anyone scrapes or sands</a>.</p>
+<p><b>Do the trim before the walls.</b> Stripping is messy, and you don’t want to do it next to fresh paint.</p></div>
+</div></section>
+
+<section class="band wal" id="paint"><div class="in">
+<div class="head"><h2>See the paint colors in your rooms</h2><p>Swipe or use the buttons. These are photos of the main floor left bedroom and the stair wall, recolored with each combination.</p></div>
+<div class="bar" id="pick" role="group" aria-label="Paint combinations"></div>
+<div id="paints" tabindex="0" aria-label="Paint combinations, scroll sideways"></div>
+<div class="bar"><button id="prev">Previous</button><button id="next">Next</button></div>
+<p class="cap">The paint colors use the published screen values, and the stain colors are approximate. Screens and room light change how paint looks, so try real samples next to the stone and the floors, in daylight and at night. The baseboard heaters are metal, so they’re shown painted to match the walls. Color advice comes from a designer’s guides to <a href="https://www.kylieminteriors.ca/update-dark-wood-trim-with-the-right-paint-color">dark wood trim</a> and <a href="https://www.kylieminteriors.ca/the-best-paint-colours-to-go-with-oak-wood/">oak</a>.</p>
+</div></section>
+
+<section class="band" id="both"><div class="in">
+<div class="head"><h2>Good ideas for either style</h2></div>
+<div class="up">
+<article><figure class="ph"><img loading="lazy" src="img/window.jpg" alt="Bedroom window with black trim and no blinds"></figure><h3>Window coverings</h3><p>None of the windows have any. Adding them could really help pull either style together, as long as every room matches.</p><p><b>Modern:</b> simple roller shades or slim blinds in white or black.</p><p><b>Cabin:</b> wood blinds, woven wood shades, or linen-style curtains in a warm neutral.</p><div data-c="2"></div></article>
+<article><figure class="ph"><img loading="lazy" src="img/stair-green.jpg" alt="Stair wall recolored in a dark mossy green"></figure><h3>An accent wall</h3><p>The big stair wall is a great spot for one color that pops. The downstairs bar area is another, maybe on the wall you see right when you walk in.</p><p class="cap">Shown recolored in Castle Peak Gray.</p><div data-c="1"></div></article>
+<article><figure class="ph"><img loading="lazy" src="img/mirror.jpg" alt="Small black-framed corner mirror above a pedestal sink"></figure><h3>A bigger basement mirror</h3><p>The corner mirror is small, and the light is behind you, so it’s hard to see your face. I’d put in one that runs all the way across, with lights hung above it.</p><div data-c="2"></div></article>
+</div>
+<div class="head"><h3>Keep the stone chimney whichever way you go</h3><p>It’s a huge feature, it would be very expensive to replace, and it’s a big part of the cabin feel. If you go cabin, let it be the centerpiece.</p><p>If you go modern, you could consider painting it, but I’m not ready to recommend that until I’ve looked at real examples. <a href="https://www.housedigest.com/1750670/paint-natural-stone-fireplace-pros-cons">Painting natural stone is very hard to undo</a>, and some buyers see it as a negative. Limewash lets some of the stone show through and is easier to reverse. I’d do everything else first, then decide.</p></div>
+</div></section>
+
+<section class="band tint" id="fixes"><div class="in">
+<div class="head"><h2>Fixes to make either way</h2><p>These are worth doing before you list the house, and most are low cost. Ticks are saved only on the device you’re using.</p></div>
+<div class="fix" id="fx"></div>
+<div class="head"><h2>Optional fixes</h2></div>
+<div class="fix" id="fxo"></div>
+</div></section>
+
+<section class="band wal" id="decide"><div class="in">
+<div class="head"><h2>It’s your call, and budget probably decides it</h2></div>
+<div class="two"><p><b>Go modern if</b> you want to spend less up front or spread the work out. The stone and wood floors will still feel like a cabin, so the match won’t be perfect.</p><p><b>Go cabin if</b> you can cover a full repaint and the trim work. You’d end up with a house that feels like it belongs where it is.</p></div>
+<p>Whichever you choose, stick with it all the way through, since the mix of styles is the main thing holding the house back. Let me know which way you’re leaning and I’ll put together ballpark numbers for it.</p>
+</div></section>
+<script src="page.js"></script>
+</body></html>
